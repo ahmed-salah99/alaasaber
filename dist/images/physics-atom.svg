@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="warmOrbit" x1="55" y1="360" x2="450" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff8759" />
+      <stop offset="1" stop-color="#ff641c" />
+    </linearGradient>
+    <clipPath id="leftHalfTop">
+      <path d="M78 83a37 37 0 0 0 0 74V83Z" />
+    </clipPath>
+    <clipPath id="rightHalfTop">
+      <path d="M78 83a37 37 0 0 1 0 74V83Z" />
+    </clipPath>
+    <clipPath id="leftHalfBottom">
+      <path d="M444 355a37 37 0 0 0 0 74v-74Z" />
+    </clipPath>
+    <clipPath id="rightHalfBottom">
+      <path d="M444 355a37 37 0 0 1 0 74v-74Z" />
+    </clipPath>
+  </defs>
+  <ellipse cx="256" cy="256" rx="224" ry="91" stroke="#00d9c5" stroke-width="31" transform="rotate(28 256 256)" />
+  <ellipse cx="256" cy="256" rx="224" ry="91" stroke="url(#warmOrbit)" stroke-width="31" transform="rotate(-28 256 256)" />
+  <ellipse cx="256" cy="256" rx="91" ry="241" stroke="#195b91" stroke-width="31" />
+  <circle cx="78" cy="120" r="37" fill="#ff9d00" />
+  <circle cx="78" cy="120" r="37" fill="#ffd28b" clip-path="url(#leftHalfTop)" />
+  <circle cx="78" cy="120" r="37" fill="#ff9d00" clip-path="url(#rightHalfTop)" />
+  <circle cx="444" cy="392" r="37" fill="#ff9d00" />
+  <circle cx="444" cy="392" r="37" fill="#ffd28b" clip-path="url(#leftHalfBottom)" />
+  <circle cx="444" cy="392" r="37" fill="#ff9d00" clip-path="url(#rightHalfBottom)" />
+  <circle cx="256" cy="256" r="54" fill="#ed1745" />
+  <path d="M256 202a54 54 0 0 1 0 108v-108Z" fill="#c80d37" />
+</svg>

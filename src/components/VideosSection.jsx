@@ -36,6 +36,20 @@ const videoFiles = [
     poster: "/images/n%20(3).png",
     accent: "blue",
   },
+  {
+    title: "فيديو تعليمي جديد 4",
+    note: "لقطة تعليمية من أرشيف الفيديو",
+    src: "/videos/u%20(1).mp4",
+    poster: "/images/u%20(1).jpeg",
+    accent: "gold",
+  },
+  {
+    title: "فيديو تعليمي جديد 5",
+    note: "لقطة تعليمية من أرشيف الفيديو",
+    src: "/videos/u%20(2).mp4",
+    poster: "/images/u%20(2).jpeg",
+    accent: "blue",
+  },
  
   {
     title: "فيديو تعليمي 1",

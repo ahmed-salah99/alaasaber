@@ -45,18 +45,6 @@ function Navbar({ menuOpen, setMenuOpen }) {
           <img className="nav-brand-icon" src="/images/physics-atom.svg" alt="" aria-hidden="true" />
         </a>
 
-        <button
-          type="button"
-          className={`nav-toggle ${menuOpen ? 'active' : ''}`}
-          aria-label="فتح القائمة أو إغلاقها"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((value) => !value)}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           {navItems.map((item) => (
             <a
@@ -72,6 +60,23 @@ function Navbar({ menuOpen, setMenuOpen }) {
               {item.label}
             </a>
           ))}
+        </div>
+
+        <div className="nav-actions">
+          <a  className="nav-cv" href="/images/cv.pdf" target="_blank" rel="noopener noreferrer">
+            السيرة الذاتية
+          </a>
+          <button
+            type="button"
+            className={`nav-toggle ${menuOpen ? 'active' : ''}`}
+            aria-label="فتح القائمة أو إغلاقها"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((value) => !value)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </div>
     </nav>

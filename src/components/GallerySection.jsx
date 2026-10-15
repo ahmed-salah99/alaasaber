@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import ChevronRight from '@mui/icons-material/ChevronRight';
-import { A11y, Autoplay, Navigation, Pagination } from 'swiper/modules';
+import { A11y, Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 const galleryItems = [
@@ -40,11 +40,80 @@ const galleryItems = [
   { src: '/images/u%20(2).jpeg', alt: 'صورة تعليمية جديدة 2', title: 'نشاط تعليمي جديد 2' },
   { src: '/images/u%20(3).jpeg', alt: 'صورة تعليمية جديدة 3', title: 'نشاط تعليمي جديد 3' },
   { src: '/images/o1.jpeg', alt: 'صورة تعليمية جديدة', title: 'نشاط تعليمي جديد' },
+  { src: '/images/k1.jpeg', alt: 'صورة تعليمية إضافية 1', title: 'نشاط تعليمي إضافي 1' },
+  { src: '/images/k2.jpg', alt: 'صورة تعليمية إضافية 2', title: 'نشاط تعليمي إضافي 2' },
+  { src: '/images/g1.jpg', alt: 'شرح درس عن الفضاء أمام الطلاب', title: 'شرح واستكشاف الفضاء' },
 ];
+
+const gallerySplitIndex = Math.ceil(galleryItems.length / 2);
+const upperGalleryItems = galleryItems.slice(0, gallerySplitIndex);
+const lowerGalleryItems = galleryItems.slice(gallerySplitIndex);
+
+function GalleryCarousel({ items, label, onSelectImage }) {
+  const [gallerySwiper, setGallerySwiper] = useState(null);
+
+  return (
+    <div  className="gallery-carousel" role="group" aria-label={label}>
+      <button
+        type="button"
+        className="swiper-button-prev gallery-swiper-prev"
+        aria-label={`${label}: الصورة السابقة`}
+        onClick={() => gallerySwiper?.slidePrev()}
+      ><ChevronLeft fontSize="small" /></button>
+      <button
+        type="button"
+        className="swiper-button-next gallery-swiper-next"
+        aria-label={`${label}: الصورة التالية`}
+        onClick={() => gallerySwiper?.slideNext()}
+      ><ChevronRight fontSize="small" /></button>
+      <Swiper
+        className="gallery-swiper"
+        modules={[A11y, Autoplay, Pagination]}
+        onSwiper={setGallerySwiper}
+        loop
+        autoplay={{ delay: 1000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        pagination={{ clickable: true, dynamicBullets: true, dynamicMainBullets: 5 }}
+        slidesPerView={1}
+        centeredSlides
+        spaceBetween={14}
+        breakpoints={{
+          540: { slidesPerView: 2, centeredSlides: false, spaceBetween: 16 },
+          820: { slidesPerView: 3, spaceBetween: 18 },
+          1120: { slidesPerView: 4, spaceBetween: 20 },
+        }}
+      >
+        {items.map((item) => (
+          <SwiperSlide key={item.src}>
+            <motion.figure
+              className="gallery-item"
+              role="button"
+              tabIndex={0}
+              onClick={() => onSelectImage(item)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onSelectImage(item);
+                }
+              }}
+              aria-label={`عرض الصورة: ${item.title}`}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -5 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+            >
+              <img src={item.src} alt={item.alt} loading="lazy" />
+              <figcaption>{item.title}</figcaption>
+            </motion.figure>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+  );
+}
 
 function GallerySection() {
   const [selectedImage, setSelectedImage] = useState(null);
-  const [gallerySwiper, setGallerySwiper] = useState(null);
 
   return (
     <section className="gallery" id="gallery">
@@ -55,62 +124,16 @@ function GallerySection() {
           <p>أعمال تعليمية وتجارب تفاعلية داخل الفصل والمعمل.</p>
         </div>
 
-        <div className="gallery-carousel">
-          <button
-            type="button"
-            className="swiper-button-prev gallery-swiper-prev"
-            aria-label="الصورة السابقة"
-            onClick={() => gallerySwiper?.slidePrev()}
-          ><ChevronLeft fontSize="small" /></button>
-          <button
-            type="button"
-            className="swiper-button-next gallery-swiper-next"
-            aria-label="الصورة التالية"
-            onClick={() => gallerySwiper?.slideNext()}
-          ><ChevronRight fontSize="small" /></button>
-          <Swiper
-            className="gallery-swiper"
-            modules={[A11y, Autoplay, Pagination]}
-            onSwiper={setGallerySwiper}
-            loop
-            autoplay={{ delay: 1000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-            pagination={{ clickable: true, dynamicBullets: true, dynamicMainBullets: 5 }}
-            slidesPerView={1}
-            centeredSlides
-            spaceBetween={14}
-            breakpoints={{
-              540: { slidesPerView: 2, centeredSlides: false, spaceBetween: 16 },
-              820: { slidesPerView: 3, spaceBetween: 18 },
-              1120: { slidesPerView: 4, spaceBetween: 20 },
-            }}
-          >
-            {galleryItems.map((item) => (
-              <SwiperSlide key={item.src}>
-                <motion.figure
-                  className="gallery-item"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setSelectedImage(item)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      setSelectedImage(item);
-                    }
-                  }}
-                  aria-label={`عرض الصورة: ${item.title}`}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -5 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.35, ease: 'easeOut' }}
-                >
-                  <img src={item.src} alt={item.alt} loading="lazy" />
-                  <figcaption>{item.title}</figcaption>
-                </motion.figure>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
+        <GalleryCarousel
+          items={upperGalleryItems}
+          label="المعرض العلوي"
+          onSelectImage={setSelectedImage}
+        />
+        <GalleryCarousel
+          items={lowerGalleryItems}
+          label="المعرض السفلي"
+          onSelectImage={setSelectedImage}
+        />
       </div>
 
       <AnimatePresence>
