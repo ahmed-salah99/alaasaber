@@ -1,172 +1,207 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import ChevronLeft from '@mui/icons-material/ChevronLeft';
-import ChevronRight from '@mui/icons-material/ChevronRight';
-import { A11y, Autoplay, Pagination } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import Lightbox from './Lightbox';
+import { PauseIcon, PlayIcon } from './Icons';
+import { galleryFilters, galleryItems } from '../data/gallery';
 
-const galleryItems = [
-  { src: '/images/collage.jpg', alt: 'شرح حركة الكواكب والجاذبية - ثاني ثانوي', title: 'حركة الكواكب والجاذبية — ثاني ثانوي' },
-  { src: '/images/lab1.jpg', alt: 'تجربة قوة الجر على السكة', title: 'تجربة القوة والحركة' },
-  { src: '/images/lab2.jpg', alt: 'شرح النموذج الكوكبي', title: 'النموذج الكوكبي' },
-  { src: '/images/award.jpg', alt: 'تكريم وشهادة تقدير', title: 'تكريم وشهادة تقدير' },
-  { src: '/images/class1.jpg', alt: 'نقاش جماعي داخل الفصل', title: 'نقاش جماعي' },
-  { src: '/images/whiteboard.jpg', alt: 'شرح الحركة الدورانية', title: 'الحركة الدورانية' },
-  { src: '/images/class2.jpg', alt: 'حصة فيزياء جماعية', title: 'حصة فيزياء — تجربة عملية جماعية' },
-  { src: '/images/ppt.jpg', alt: 'عرض تقديمي عن الحركة الدورانية', title: 'عرض تفاعلي بالبوربوينت' },
-  { src: '/images/students1.jpg', alt: 'مراجعة أوراق العمل مع الطلاب', title: 'متابعة فردية للطلاب' },
-  { src: '/images/c%20(1).jpeg', alt: 'صورة تعليمية جديدة 1', title: 'نشاط تعليمي 1' },
-  { src: '/images/c%20(2).jpeg', alt: 'صورة تعليمية جديدة 2', title: 'نشاط تعليمي 2' },
-  { src: '/images/c%20(3).jpeg', alt: 'صورة تعليمية جديدة 3', title: 'نشاط تعليمي 3' },
-  { src: '/images/c%20(4).jpeg', alt: 'صورة تعليمية جديدة 4', title: 'نشاط تعليمي 4' },
-  { src: '/images/c%20(5).jpeg', alt: 'صورة تعليمية جديدة 5', title: 'نشاط تعليمي 5' },
-  { src: '/images/c%20(6).jpeg', alt: 'صورة تعليمية جديدة 6', title: 'نشاط تعليمي 6' },
-  { src: '/images/c%20(8).jpeg', alt: 'صورة تعليمية جديدة 8', title: 'نشاط تعليمي 8' },
-  { src: '/images/c%20(9).jpeg', alt: 'صورة تعليمية جديدة 9', title: 'نشاط تعليمي 9' },
-  { src: '/images/c%20(10).jpeg', alt: 'صورة تعليمية جديدة 10', title: 'نشاط تعليمي 10' },
-  { src: '/images/c%20(11).jpeg', alt: 'صورة تعليمية جديدة 11', title: 'نشاط تعليمي 11' },
-  { src: '/images/c%20(13).jpeg', alt: 'صورة تعليمية جديدة 13', title: 'نشاط تعليمي 13' },
-  { src: '/images/c%20(14).jpeg', alt: 'صورة تعليمية جديدة 14', title: 'نشاط تعليمي 14' },
-  { src: '/images/c%20(15).jpeg', alt: 'صورة تعليمية جديدة 15', title: 'نشاط تعليمي 15' },
-  { src: '/images/c%20(16).jpeg', alt: 'صورة تعليمية جديدة 16', title: 'نشاط تعليمي 16' },
-  { src: '/images/c%20(17).jpeg', alt: 'صورة تعليمية جديدة 17', title: 'نشاط تعليمي 17' },
-  { src: '/images/c%20(18).jpeg', alt: 'صورة تعليمية جديدة 18', title: 'نشاط تعليمي 18' },
-  { src: '/images/m%20(1).jpeg', alt: 'صورة تعليمية جديدة 1', title: 'نشاط تعليمي جديد 1' },
-  { src: '/images/m%20(2).jpeg', alt: 'صورة تعليمية جديدة 2', title: 'نشاط تعليمي جديد 2' },
-  { src: '/images/m%20(3).jpeg', alt: 'صورة تعليمية جديدة 3', title: 'نشاط تعليمي جديد 3' },
-  { src: '/images/m%20(4).jpeg', alt: 'صورة تعليمية جديدة 4', title: 'نشاط تعليمي جديد 4' },
-  { src: '/images/m%20(5).jpeg', alt: 'صورة تعليمية جديدة 5', title: 'نشاط تعليمي جديد 5' },
-  { src: '/images/u%20(1).jpeg', alt: 'صورة تعليمية جديدة 1', title: 'نشاط تعليمي جديد 1' },
-  { src: '/images/u%20(2).jpeg', alt: 'صورة تعليمية جديدة 2', title: 'نشاط تعليمي جديد 2' },
-  { src: '/images/u%20(3).jpeg', alt: 'صورة تعليمية جديدة 3', title: 'نشاط تعليمي جديد 3' },
-  { src: '/images/o1.jpeg', alt: 'صورة تعليمية جديدة', title: 'نشاط تعليمي جديد' },
-  { src: '/images/k1.jpeg', alt: 'صورة تعليمية إضافية 1', title: 'نشاط تعليمي إضافي 1' },
-  { src: '/images/k2.jpg', alt: 'صورة تعليمية إضافية 2', title: 'نشاط تعليمي إضافي 2' },
-  { src: '/images/g1.jpg', alt: 'شرح درس عن الفضاء أمام الطلاب', title: 'شرح واستكشاف الفضاء' },
-];
+const SPEED = 55; // بكسل في الثانية
+const MIN_SET = 34; // مجموع نسب العرض الكافي لتغطية أوسع شاشة
 
-const gallerySplitIndex = Math.ceil(galleryItems.length / 2);
-const upperGalleryItems = galleryItems.slice(0, gallerySplitIndex);
-const lowerGalleryItems = galleryItems.slice(gallerySplitIndex);
+// صف لا نهائي: يتحرك وحده، ويسرع مع التمرير، ويُسحب باليد
+function MarqueeRow({ items, direction, playing, onOpen }) {
+  const viewRef = useRef(null);
+  const trackRef = useRef(null);
+  const playingRef = useRef(playing);
+  const [near, setNear] = useState(false);
+  playingRef.current = playing;
 
-function GalleryCarousel({ items, label, onSelectImage }) {
-  const [gallerySwiper, setGallerySwiper] = useState(null);
+  const set = useMemo(() => {
+    const width = items.reduce((sum, item) => sum + item.ratio, 0);
+    const repeat = Math.max(1, Math.ceil(MIN_SET / 2 / width));
+    return Array.from({ length: repeat }, () => items).flat();
+  }, [items]);
+
+  // نحمّل صور الصف كله قبل الوصول إليه بشاشتين حتى لا يظهر فارغًا
+  useEffect(() => {
+    const ahead = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      ahead.disconnect();
+    }, { rootMargin: '200% 0px' });
+    ahead.observe(viewRef.current);
+    return () => ahead.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    const track = trackRef.current;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    let setWidth = 0;
+    let x = 0;
+    let throwSpeed = 0;
+    let pace = 1;
+    let scrollBoost = 0;
+    let lastScroll = window.scrollY;
+    let hover = false;
+    let visible = false;
+    let drag = null;
+    const skew = gsap.quickTo(track, 'skewX', { duration: 0.5, ease: 'power3' });
+
+    const measure = () => {
+      setWidth = track.scrollWidth / 2;
+      if (direction > 0 && x === 0) x = -setWidth / 2;
+    };
+    const tick = (time, delta) => {
+      const scroll = window.scrollY;
+      const scrolled = scroll - lastScroll;
+      lastScroll = scroll;
+      if (!visible || !setWidth) return;
+      const dt = Math.min(delta, 50) / 1000;
+      scrollBoost += (Math.min(Math.abs(scrolled) * 0.35, 14) - scrollBoost) * 0.12;
+      const target = !playingRef.current || drag ? 0 : hover ? 0.15 : 1;
+      pace += (target - pace) * 0.08;
+      if (!drag) {
+        x += direction * SPEED * (pace + scrollBoost * (playingRef.current ? 1 : 0)) * dt + throwSpeed * dt;
+        throwSpeed *= 0.94;
+      }
+      x = gsap.utils.wrap(-setWidth, 0, x);
+      gsap.set(track, { x });
+      skew(gsap.utils.clamp(-7, 7, direction * -scrollBoost * 0.8 - throwSpeed * 0.003));
+    };
+
+    const down = (event) => {
+      if (event.button) return;
+      drag = { id: event.pointerId, from: event.clientX, last: event.clientX, at: performance.now(), moved: false };
+      throwSpeed = 0;
+    };
+    const move = (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (!drag.moved && Math.abs(event.clientX - drag.from) > 6) {
+        drag.moved = true;
+        view.setPointerCapture(drag.id);
+        view.classList.add('is-dragging');
+      }
+      if (!drag.moved) return;
+      const now = performance.now();
+      const dx = event.clientX - drag.last;
+      x += dx;
+      throwSpeed = gsap.utils.clamp(-2600, 2600, (dx / Math.max(now - drag.at, 8)) * 1000);
+      drag.last = event.clientX;
+      drag.at = now;
+    };
+    const up = () => {
+      if (!drag) return;
+      if (performance.now() - drag.at > 90) throwSpeed = 0;
+      if (drag.moved) {
+        view.dataset.dragged = 'true';
+        setTimeout(() => delete view.dataset.dragged, 0);
+      }
+      view.classList.remove('is-dragging');
+      drag = null;
+    };
+    const enter = (event) => { hover = event.pointerType === 'mouse'; };
+    const leave = () => { hover = false; };
+    // لوحة المفاتيح: نُدخل الصورة المركّز عليها إلى الشاشة
+    const focus = (event) => {
+      view.scrollLeft = 0;
+      if (!event.target.matches(':focus-visible')) return;
+      x = 40 - event.target.offsetLeft;
+      hover = true;
+    };
+
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(track);
+    const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { rootMargin: '120px' });
+    seen.observe(view);
+    gsap.ticker.add(tick);
+    const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, pointerenter: enter, pointerleave: leave, focusin: focus, focusout: leave };
+    Object.entries(events).forEach(([name, fn]) => view.addEventListener(name, fn));
+    return () => {
+      gsap.ticker.remove(tick);
+      gsap.killTweensOf(track);
+      sizes.disconnect();
+      seen.disconnect();
+      Object.entries(events).forEach(([name, fn]) => view.removeEventListener(name, fn));
+    };
+  }, [direction, set]);
+
+  const renderSet = (copy) =>
+    set.map((item, i) => {
+      const extra = copy > 0 || i >= items.length;
+      return (
+        <button
+          type="button"
+          className="photo"
+          key={`${copy}-${i}`}
+          style={{ '--ratio': item.ratio }}
+          tabIndex={extra ? -1 : undefined}
+          aria-hidden={extra || undefined}
+          onClick={() => !viewRef.current.dataset.dragged && onOpen(item)}
+        >
+          <img src={item.thumb} alt="" loading={near ? 'eager' : 'lazy'} draggable="false" />
+          <span dir="rtl">{item.title}</span>
+        </button>
+      );
+    });
 
   return (
-    <div  className="gallery-carousel" role="group" aria-label={label}>
-      <button
-        type="button"
-        className="swiper-button-prev gallery-swiper-prev"
-        aria-label={`${label}: الصورة السابقة`}
-        onClick={() => gallerySwiper?.slidePrev()}
-      ><ChevronLeft fontSize="small" /></button>
-      <button
-        type="button"
-        className="swiper-button-next gallery-swiper-next"
-        aria-label={`${label}: الصورة التالية`}
-        onClick={() => gallerySwiper?.slideNext()}
-      ><ChevronRight fontSize="small" /></button>
-      <Swiper
-        className="gallery-swiper"
-        modules={[A11y, Autoplay, Pagination]}
-        onSwiper={setGallerySwiper}
-        loop
-        autoplay={{ delay: 1000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-        pagination={{ clickable: true, dynamicBullets: true, dynamicMainBullets: 5 }}
-        slidesPerView={1}
-        centeredSlides
-        spaceBetween={14}
-        breakpoints={{
-          540: { slidesPerView: 2, centeredSlides: false, spaceBetween: 16 },
-          820: { slidesPerView: 3, spaceBetween: 18 },
-          1120: { slidesPerView: 4, spaceBetween: 20 },
-        }}
-      >
-        {items.map((item) => (
-          <SwiperSlide key={item.src}>
-            <motion.figure
-              className="gallery-item"
-              role="button"
-              tabIndex={0}
-              onClick={() => onSelectImage(item)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  onSelectImage(item);
-                }
-              }}
-              aria-label={`عرض الصورة: ${item.title}`}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -5 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-            >
-              <img src={item.src} alt={item.alt} loading="lazy" />
-              <figcaption>{item.title}</figcaption>
-            </motion.figure>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+    <div className="marquee" ref={viewRef} dir="ltr">
+      <div className="marquee-track" ref={trackRef}>
+        {renderSet(0)}
+        {renderSet(1)}
+      </div>
     </div>
   );
 }
 
 function GallerySection() {
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [filter, setFilter] = useState('all');
+  const [playing, setPlaying] = useState(true);
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const items = useMemo(
+    () => (filter === 'all' ? galleryItems : galleryItems.filter((item) => item.group === filter)),
+    [filter],
+  );
+  const rows = useMemo(() => {
+    const count = items.length > 20 ? 3 : 2;
+    return Array.from({ length: count }, (_, row) => items.filter((_item, i) => i % count === row));
+  }, [items]);
 
   return (
     <section className="gallery" id="gallery">
-      <div className="wrap">
-        <div className="section-head reveal">
-          <span className="kicker">داخل الفصل والمعمل</span>
-          <h2>الفيزياء بالتجربة قبل النظرية</h2>
-          <p>أعمال تعليمية وتجارب تفاعلية داخل الفصل والمعمل.</p>
+      <div className="wrap section-head">
+        <h2 data-rise>الفيزياء بالتجربة قبل النظرية</h2>
+        <div className="filters" role="group" aria-label="تصفية الصور">
+          {galleryFilters.map(({ id, label }) => (
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+              {label}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="marquee-toggle"
+            aria-label={playing ? 'أوقف حركة الصور' : 'شغّل حركة الصور'}
+            onClick={() => setPlaying((value) => !value)}
+          >
+            {playing ? <PauseIcon /> : <PlayIcon />}
+          </button>
         </div>
-
-        <GalleryCarousel
-          items={upperGalleryItems}
-          label="المعرض العلوي"
-          onSelectImage={setSelectedImage}
-        />
-        <GalleryCarousel
-          items={lowerGalleryItems}
-          label="المعرض السفلي"
-          onSelectImage={setSelectedImage}
-        />
       </div>
 
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div
-            className="image-lightbox"
-            onClick={() => setSelectedImage(null)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
-              className="image-lightbox-panel"
-              onClick={(event) => event.stopPropagation()}
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22 }}
-            >
-            <button
-              type="button"
-              className="image-lightbox-close"
-              aria-label="إغلاق الصورة"
-              onClick={() => setSelectedImage(null)}
-            >
-              ×
-            </button>
-            <img src={selectedImage.src} alt={selectedImage.alt} />
-            <div className="image-lightbox-caption">{selectedImage.title}</div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className="photo-rows" key={filter}>
+        {rows.map((row, i) => (
+          <MarqueeRow
+            key={i}
+            items={row}
+            direction={i % 2 ? -1 : 1}
+            playing={playing && openIndex === null}
+            onOpen={(item) => setOpenIndex(items.indexOf(item))}
+          />
+        ))}
+      </div>
+      <Lightbox items={items} index={openIndex} onChange={setOpenIndex} />
     </section>
   );
 }

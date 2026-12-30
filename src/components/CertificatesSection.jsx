@@ -1,152 +1,158 @@
 import { useState } from 'react';
+import { A11y, EffectCards, Keyboard } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
+import 'swiper/css/effect-cards';
+import Lightbox from './Lightbox';
+import { LeftIcon, RightIcon } from './Icons';
 
-const certs = [
+const groups = [
   {
-    tag: 'السيرة الذاتية',
-    title: 'السيرة الذاتية للأستاذ علاء',
-    text: 'السيرة الذاتية والخبرات والمؤهلات المهنية.',
-    image: '/images/cvimage.png',
-    alt: 'السيرة الذاتية للأستاذ علاء',
-    featured: true,
+    name: 'الاعتماد والخبرة',
+    certs: [
+      {
+        file: 'license',
+        src: '/images/license-public.webp', // نسخة محجوب منها رقم الجواز
+        title: 'شهادة الاعتماد المهني، معلم ثانوي',
+        issuer: 'وزارة الموارد البشرية والتنمية الاجتماعية',
+        text: 'تشهد بمطابقة المؤهلات لمهنة معلم ثانوي في المملكة (رمز المهنة 233001).',
+      },
+      {
+        file: 'khibra',
+        title: 'إفادة خبرة مهنية موثّقة',
+        issuer: 'شركة المدارس المتقدمة، فرع حي القادسية',
+        text: 'تثبت العمل بمهنة معلم من 2023 إلى 2025.',
+      },
+      {
+        file: 'g2',
+        title: 'شهادة شكر وتقدير',
+        issuer: 'مدارس البسام الأهلية',
+        text: 'تقديرًا للعطاء المتميز في العام الدراسي 1448 هـ.',
+      },
+    ],
   },
   {
-    tag: 'تأهيل تدريسي',
-    title: 'تأهيل معلمي العلوم للتدريس باللغة الإنجليزية',
-    text: 'جامعة عين شمس، بالتعاون مع مؤسسة دار الخبرة للتنمية — بتقدير امتياز، 50 ساعة تدريبية.',
-    image: '/images/ainshams.jpg',
-    alt: 'شهادة جامعة عين شمس',
+    name: 'التدريب والتأهيل',
+    certs: [
+      {
+        file: 'ainshams',
+        title: 'تدريس العلوم باللغة الإنجليزية',
+        issuer: 'جامعة عين شمس ومؤسسة دار الخبرة للتنمية',
+        text: 'تأهيل معلمي العلوم، 50 ساعة تدريبية بتقدير امتياز.',
+      },
+      {
+        file: 'training-report',
+        title: 'أنماط تعلّم الطلبة وتصميم خبرات التعلم',
+        issuer: 'وحدة ضمان الجودة، مدارس البسام',
+        text: 'الاختبار البعدي للبرنامج التدريبي: 100%، 25 إجابة صحيحة من 25، ديسمبر 2026.',
+      },
+      {
+        file: 'fusha',
+        title: 'تعليم العربية الفصحى بالفطرة والممارسة',
+        issuer: 'مدارس البسام، فرع الشاطئ',
+        text: 'تقييم الأداء التطبيقي في الفصحى: مستوى متقدم بنسبة 78.6%، نوفمبر 2026.',
+      },
+      {
+        file: 'icdl',
+        title: 'ICDL V6، قيادة الحاسوب',
+        issuer: 'مركز Binary Systems المعتمد',
+        text: '24 ساعة تدريبية.',
+      },
+      {
+        file: 'health',
+        src: '/images/health-public.webp', // نسخة محجوب منها رقم الهوية
+        title: 'التوجيه الصحي المدرسي',
+        issuer: 'الإدارة العامة للتعليم بمنطقة الرياض',
+        text: 'البرنامج التأسيسي للموظفين بالمدارس، 15 ساعة تدريبية.',
+      },
+    ],
   },
   {
-    tag: 'وزارة التعليم السعودية',
-    title: 'البرنامج التأسيسي في التوجيه الصحي للموظفين بالمدارس',
-    text: 'الإدارة العامة للتعليم بمنطقة الرياض — إدارة التدريب التربوي والابتعاث، 15 ساعة تدريبية.',
-    image: '/images/health.jpg',
-    alt: 'شهادة التوجيه الصحي',
-  },
-  {
-    tag: 'مهارات حاسوبية',
-    title: 'ICDL V6 — رخصة القيادة الدولية لاستخدام الحاسوب',
-    text: 'مركز Binary Systems المعتمد من Harvard Business Center وMicrosoft Partner، 24 ساعة تدريبية.',
-    image: '/images/icdl.jpg',
-    alt: 'شهادة ICDL',
-  },
-  {
-    tag: 'علوم شرعية',
-    title: 'شهادة عالية القراءات',
-    text: 'معهد بنها بنون لإعداد معلمي القرآن الكريم، الأزهر الشريف — بتقدير عام امتياز.',
-    image: '/images/qiraat.jpg',
-    alt: 'شهادة عالية القراءات',
-  },
-  {
-    tag: 'رخصة معتمدة',
-    title: 'شهادة الاعتماد المهني — معلم ثانوي',
-    text: 'صادرة عن وزارة الموارد البشرية والتنمية الاجتماعية بالمملكة العربية السعودية، تشهد بمطابقة المؤهلات لمهنة معلم ثانوي (رمز المهنة 233001).',
-    image: '/images/license.jpg',
-    alt: 'شهادة الاعتماد المهني - معلم ثانوي',
-    eager: true,
-    featured: true,
-  },
-  {
-    tag: 'إفادة خبرة',
-    title: 'إفادة خبرة مهنية موثّقة',
-    text: 'شركة المدارس المتقدمة — فرع حي القادسية، تثبت العمل بمهنة معلم من 2023 إلى 2025.',
-    image: '/images/khibra.jpg',
-    alt: 'إفادة خبرة',
-    featured: true,
-  },
-  {
-    tag: 'شهادة شكر وتقدير',
-    title: 'شهادة تقدير من مدارس البسام الأهلية',
-    text: 'تقديرًا للجهود المبذولة والعطاء المتميز في أداء الرسالة التعليمية للعام الدراسي 1448 هـ.',
-    image: '/images/g2.jpg',
-    alt: 'شهادة شكر وتقدير من مدارس البسام الأهلية',
+    name: 'العلوم الشرعية',
+    certs: [
+      {
+        file: 'qiraat',
+        title: 'شهادة عالية القراءات',
+        issuer: 'معهد بنها بنون، الأزهر الشريف',
+        text: 'إعداد معلمي القرآن الكريم، بتقدير عام امتياز.',
+      },
+    ],
   },
 ];
 
+const certs = groups.flatMap((group) => group.certs).map((cert) => ({
+  ...cert,
+  src: cert.src ?? `/images/${cert.file}.jpg`,
+  thumb: `/images/thumbs/${cert.file}.webp`,
+}));
+
 function CertificatesSection() {
-  const [selectedImage, setSelectedImage] = useState(null);
-
-  const handleTilt = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-
-    const rotateY = (x - 0.5) * 18;
-    const rotateX = (0.5 - y) * 18;
-
-    event.currentTarget.style.setProperty('--rx', `${rotateX}deg`);
-    event.currentTarget.style.setProperty('--ry', `${rotateY}deg`);
-  };
-
-  const resetTilt = (event) => {
-    event.currentTarget.style.setProperty('--rx', '0deg');
-    event.currentTarget.style.setProperty('--ry', '0deg');
-  };
+  const [deck, setDeck] = useState(null);
+  const [active, setActive] = useState(0);
+  const [openIndex, setOpenIndex] = useState(null);
+  const current = certs[active];
 
   return (
     <section className="certs" id="certs">
       <div className="wrap">
-        <div className="section-head reveal">
-          <span className="kicker">الشهادات والتراخيص</span>
-          <h2>مؤهلات موثّقة من جهات رسمية</h2>
-          <p>
-            من الرخصة المهنية السعودية إلى شهادات التخصص العلمي والتقني، وصولًا إلى الإجازة
-            الأزهرية في القراءات.
-          </p>
-        </div>
+        <h2 data-rise>مؤهلات موثّقة من جهات رسمية</h2>
+        <div className="cert-layout">
+          <div className="cert-index">
+            {groups.map((group) => (
+              <div key={group.name}>
+                <h3>{group.name}</h3>
+                <ul>
+                  {group.certs.map(({ file, title }) => {
+                    const index = certs.findIndex((cert) => cert.file === file);
+                    return (
+                      <li key={file}>
+                        <button type="button" aria-pressed={index === active} onClick={() => deck?.slideTo(index)}>
+                          {title}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
 
-        <div className="cert-grid reveal-stagger">
-          {certs.map((cert) => (
-            <div
-              className={`cert-card tilt-card${cert.eager ? ' cert-license' : ''}${cert.featured ? ' cert-featured' : ''}`}
-              key={cert.title}
-              onClick={() => setSelectedImage({ src: cert.image, alt: cert.alt, title: cert.title })}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  setSelectedImage({ src: cert.image, alt: cert.alt, title: cert.title });
-                }
-              }}
-              onMouseMove={handleTilt}
-              onMouseLeave={resetTilt}
-              role="button"
-              tabIndex={0}
-              aria-label={`عرض الصورة: ${cert.title}`}
+          <div className="cert-stage">
+            <Swiper
+              className="cert-deck"
+              modules={[A11y, EffectCards, Keyboard]}
+              effect="cards"
+              grabCursor
+              keyboard={{ enabled: true, onlyInViewport: true }}
+              cardsEffect={{ perSlideOffset: 9, perSlideRotate: 3, slideShadows: false }}
+              onSwiper={setDeck}
+              onSlideChange={(swiper) => setActive(swiper.activeIndex)}
             >
-              <div className="cert-thumb">
-                <img
-                  src={cert.image}
-                  alt={cert.alt}
-                  loading={cert.eager ? 'eager' : 'lazy'}
-                  fetchPriority={cert.eager ? 'high' : 'auto'}
-                />
+              {certs.map((cert, i) => (
+                <SwiperSlide key={cert.file}>
+                  <button
+                    type="button"
+                    tabIndex={i === active ? 0 : -1}
+                    aria-label={`كبّر ${cert.title}`}
+                    onClick={() => (i === active ? setOpenIndex(i) : deck?.slideTo(i))}
+                  >
+                    <img src={cert.thumb} alt="" draggable="false" />
+                  </button>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+            <div className="cert-caption">
+              <button type="button" disabled={active === 0} onClick={() => deck?.slidePrev()} aria-label="الشهادة السابقة"><RightIcon /></button>
+              <div aria-live="polite" key={current.file}>
+                <strong>{current.issuer}</strong>
+                <p>{current.text}</p>
               </div>
-              <div className="cert-body">
-                <span className="cert-tag">{cert.tag}</span>
-                <h4>{cert.title}</h4>
-                <p>{cert.text}</p>
-              </div>
+              <button type="button" disabled={active === certs.length - 1} onClick={() => deck?.slideNext()} aria-label="الشهادة التالية"><LeftIcon /></button>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {selectedImage && (
-        <div className="image-lightbox" onClick={() => setSelectedImage(null)}>
-          <div className="image-lightbox-panel" onClick={(event) => event.stopPropagation()}>
-            <button
-              type="button"
-              className="image-lightbox-close"
-              aria-label="إغلاق الصورة"
-              onClick={() => setSelectedImage(null)}
-            >
-              ×
-            </button>
-            <img src={selectedImage.src} alt={selectedImage.alt} />
-            <div className="image-lightbox-caption">{selectedImage.title}</div>
           </div>
         </div>
-      )}
+      </div>
+      <Lightbox items={certs} index={openIndex} onChange={setOpenIndex} />
     </section>
   );
 }

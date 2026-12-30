@@ -1,83 +1,70 @@
 import { useEffect, useState } from 'react';
-
-const navItems = [
-  { href: '#about', label: 'نبذة' },
-  { href: '#timeline', label: 'المسيرة' },
-  { href: '#gallery', label: 'المعرض' },
-  { href: '#videos', label: 'فيديوهات' },
-  { href: '#certs', label: 'الشهادات' },
-  { href: '#skills', label: 'المهارات' },
-  { href: '#testimonials', label: 'آراء الطلاب' },
-  { href: '#contact', label: 'تواصل' },
-];
+import { cvUrl, navItems } from '../data/site';
 
 function Navbar({ menuOpen, setMenuOpen }) {
-  const [activeHref, setActiveHref] = useState('#top');
+  const [active, setActive] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const updateActiveSection = () => {
-      const nav = document.getElementById('siteNav');
-      const marker = window.scrollY + (nav?.offsetHeight ?? 64) + 24;
-      let currentHref = '#top';
-
-      navItems.forEach((item) => {
-        const section = document.querySelector(item.href);
-        if (section && section.offsetTop <= marker) currentHref = item.href;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 20);
+      const line = window.innerHeight * 0.35;
+      let current = null;
+      navItems.forEach(({ id }) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= line) current = id;
       });
-
-      setActiveHref(currentHref);
+      setActive(current);
     };
-
-    updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    window.addEventListener('resize', updateActiveSection);
+    const queue = () => { frame ||= requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
     return () => {
-      window.removeEventListener('scroll', updateActiveSection);
-      window.removeEventListener('resize', updateActiveSection);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
     };
   }, []);
 
-  return (
-    <nav className={`site-nav ${menuOpen ? 'menu-open' : ''}`} id="siteNav">
-      <div className="wrap nav-inner">
-        <a href="#top" className="nav-brand" onClick={() => setActiveHref('#top')}>
-          <span>علاء صابر</span>
-          <img className="nav-brand-icon" src="/images/physics-atom.svg" alt="" aria-hidden="true" />
-        </a>
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (event) => event.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen, setMenuOpen]);
 
-        <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-          {navItems.map((item) => (
+  return (
+    <nav className={`site-nav ${scrolled || menuOpen ? 'is-solid' : ''}`} aria-label="أقسام الموقع">
+      <div className="wrap nav-inner">
+        <a href="#top" className="nav-brand" onClick={() => setMenuOpen(false)}>علاء صابر</a>
+
+        <div className={`nav-links ${menuOpen ? 'open' : ''}`} id="navLinks">
+          {navItems.map(({ id, label }) => (
             <a
-              key={item.href}
-              href={item.href}
-              className={activeHref === item.href ? 'active' : undefined}
-              aria-current={activeHref === item.href ? 'location' : undefined}
-              onClick={() => {
-                setActiveHref(item.href);
-                setMenuOpen(false);
-              }}
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'location' : undefined}
+              onClick={() => setMenuOpen(false)}
             >
-              {item.label}
+              {label}
             </a>
           ))}
         </div>
 
-        <div className="nav-actions">
-          <a  className="nav-cv" href="/images/cv.pdf" target="_blank" rel="noopener noreferrer">
-            السيرة الذاتية
-          </a>
-          <button
-            type="button"
-            className={`nav-toggle ${menuOpen ? 'active' : ''}`}
-            aria-label="فتح القائمة أو إغلاقها"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((value) => !value)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+        <a className="nav-cv" href={cvUrl} target="_blank" rel="noopener noreferrer">السيرة الذاتية</a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+          aria-expanded={menuOpen}
+          aria-controls="navLinks"
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          <span /><span />
+        </button>
       </div>
     </nav>
   );
