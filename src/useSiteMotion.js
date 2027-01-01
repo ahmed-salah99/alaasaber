@@ -38,6 +38,11 @@ export function useSiteMotion() {
     };
     document.addEventListener('click', onClick);
 
+    // ارتفاع الصفحة يتغير مع الخطوط والصور: نعيد حساب أماكن الظهور
+    const refresh = gsap.delayedCall(0.25, () => ScrollTrigger.refresh()).pause();
+    const resized = new ResizeObserver(() => refresh.restart(true));
+    resized.observe(document.body);
+
     let alive = true;
     const context = gsap.context(() => {});
     document.fonts.ready.then(() => {
@@ -62,6 +67,8 @@ export function useSiteMotion() {
 
     return () => {
       alive = false;
+      resized.disconnect();
+      refresh.kill();
       document.removeEventListener('click', onClick);
       context.revert();
       gsap.ticker.remove(raf);

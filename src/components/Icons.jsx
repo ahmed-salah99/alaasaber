@@ -19,6 +19,13 @@ export const CloseIcon = () => <svg {...line}><path d="M6 6l12 12M18 6L6 18" /><
 export const RightIcon = () => <svg {...line}><path d="M9 5l7 7-7 7" /></svg>;
 export const LeftIcon = () => <svg {...line}><path d="M15 5l-7 7 7 7" /></svg>;
 export const UpIcon = () => <svg {...line}><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
+export const CopyIcon = () => <svg {...line}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1" /></svg>;
+export const CheckIcon = () => <svg {...line}><path d="M5 13l4.5 4.5L19 7" /></svg>;
+export const BriefcaseIcon = () => <svg {...line}><rect x="3" y="7.5" width="18" height="12.5" rx="2.5" /><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.500M3 13h18M12 12v2.500" /></svg>;
+export const SchoolIcon = () => <svg {...line}><path d="M3 20.500h18M5 20.500V10l7-5 7 5v10.500M10 20.500V16h4v4.500M12 5V2.500h3.500" /><circle cx="12" cy="11.500" r="1.300" /></svg>;
+export const GraduateIcon = () => <svg {...line}><path d="M12 5 2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c1.500 1.700 3.400 2.500 5.500 2.500s4-.8 5.500-2.500v-4.500M21.500 9.500V15" /></svg>;
+export const ChatIcon = () => <svg {...line}><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3h11A2.500 2.500 0 0 1 20 5.500v8a2.500 2.500 0 0 1-2.500 2.500H11l-5 4.500V16A2.300 2.300 0 0 1 4 13.500zM8.500 9.500h.01M12 9.500h.01M15.500 9.500h.01" /></svg>;
+export const PlaneIcon = () => <svg viewBox="-24 -24 48 48" width="1.9em" height="1.9em" fill="currentColor" aria-hidden="true"><path d="M22 0-20-17-11-2.200H8v4.400h-19L-20 17z" /></svg>;
 export const PlayIcon = () => (
   <svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
 );

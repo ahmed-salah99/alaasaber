@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLang } from './i18n';
 import { useSiteMotion } from './useSiteMotion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -15,7 +16,7 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 
-function App() {
+function Site() {
   useSiteMotion();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -43,6 +44,12 @@ function App() {
       <Footer />
     </>
   );
+}
+
+// المفتاح يعيد بناء الصفحة مع اللغة حتى تُقاس الحركات والسلايدر بالاتجاه الجديد
+function App() {
+  const { lang } = useLang();
+  return <Site key={lang} />;
 }
 
 export default App;

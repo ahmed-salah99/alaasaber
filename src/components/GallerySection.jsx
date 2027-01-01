@@ -3,12 +3,14 @@ import gsap from 'gsap';
 import Lightbox from './Lightbox';
 import { PauseIcon, PlayIcon } from './Icons';
 import { galleryFilters, galleryItems } from '../data/gallery';
+import { useLang } from '../i18n';
 
 const SPEED = 55; // بكسل في الثانية
 const MIN_SET = 34; // مجموع نسب العرض الكافي لتغطية أوسع شاشة
 
 // صف لا نهائي: يتحرك وحده، ويسرع مع التمرير، ويُسحب باليد
 function MarqueeRow({ items, direction, playing, onOpen }) {
+  const { t } = useLang();
   const viewRef = useRef(null);
   const trackRef = useRef(null);
   const playingRef = useRef(playing);
@@ -140,7 +142,7 @@ function MarqueeRow({ items, direction, playing, onOpen }) {
           onClick={() => !viewRef.current.dataset.dragged && onOpen(item)}
         >
           <img src={item.thumb} alt="" loading={near ? 'eager' : 'lazy'} draggable="false" />
-          <span dir="rtl">{item.title}</span>
+          <span dir={t('rtl', 'ltr')}>{t(item.title)}</span>
         </button>
       );
     });
@@ -156,6 +158,7 @@ function MarqueeRow({ items, direction, playing, onOpen }) {
 }
 
 function GallerySection() {
+  const { t } = useLang();
   const [filter, setFilter] = useState('all');
   const [playing, setPlaying] = useState(true);
   const [openIndex, setOpenIndex] = useState(null);
@@ -172,17 +175,17 @@ function GallerySection() {
   return (
     <section className="gallery" id="gallery">
       <div className="wrap section-head">
-        <h2 data-rise>الفيزياء بالتجربة قبل النظرية</h2>
-        <div className="filters" role="group" aria-label="تصفية الصور">
+        <h2 data-rise>{t('الفيزياء بالتجربة قبل النظرية', 'Physics by experiment before theory')}</h2>
+        <div className="filters" role="group" aria-label={t('تصفية الصور', 'Filter photos')}>
           {galleryFilters.map(({ id, label }) => (
             <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
-              {label}
+              {t(label)}
             </button>
           ))}
           <button
             type="button"
             className="marquee-toggle"
-            aria-label={playing ? 'أوقف حركة الصور' : 'شغّل حركة الصور'}
+            aria-label={playing ? t('أوقف حركة الصور', 'Pause the photos') : t('شغّل حركة الصور', 'Play the photos')}
             onClick={() => setPlaying((value) => !value)}
           >
             {playing ? <PauseIcon /> : <PlayIcon />}

@@ -87,7 +87,8 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.65; }
   text-underline-offset: 9px;
   text-decoration-thickness: 3px;
 }
-.nav-links a:hover, .nav-links a[aria-current] { text-decoration-line: underline; }
+.nav-links a { position: relative; }
+.nav-links a:hover:not([aria-current]) { text-decoration-line: underline; }
 .nav-cv {
   font-size: .9375rem;
   font-weight: 600;
@@ -216,7 +217,7 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.65; }
 .axis-y { top: 0; inset-inline-start: 14px; }
 .axis-x { bottom: 14px; inset-inline-end: 0; }
 .stations { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 20px; }
-.stations li { padding-inline: 14px; text-align: center; opacity: .7; transition: opacity .35s; }
+.stations li { padding-inline: 14px; text-align: center; opacity: .86; transition: opacity .35s; }
 .stations li.is-reached { opacity: 1; }
 .stations time { display: block; font-size: 1.375rem; font-weight: 700; }
 .stations h3 { margin-top: 4px; text-wrap: balance; }
@@ -288,9 +289,6 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.65; }
 .skill-list { columns: 2; column-gap: 32px; }
 .skill-list li { padding-block: 12px; font: 600 1.125rem/1.7 var(--display); break-inside: avoid; }
 
-/* ---------- التواصل ---------- */
-.site-footer { padding-block: 28px; background: var(--ink); color: #cdd5f3; font-size: .875rem; }
-.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; }
 
 /* ---------- أزرار عائمة ونافذة الصور ---------- */
 .floating-whatsapp, .back-to-top {

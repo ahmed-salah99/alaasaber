@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLang } from '../i18n';
 
 const VMAX = 30;
 const planets = [
-  { id: 'earth', name: 'الأرض', g: 9.81, color: '#14bac6' },
-  { id: 'moon', name: 'القمر', g: 1.62, color: '#e6ecff' },
-  { id: 'mars', name: 'المريخ', g: 3.72, color: '#f3bd7a' },
-  { id: 'jupiter', name: 'المشتري', g: 24.79, color: '#9fe6eb' },
+  { id: 'earth', name: ['الأرض', 'Earth'], g: 9.81, color: '#14bac6' },
+  { id: 'moon', name: ['القمر', 'Moon'], g: 1.62, color: '#e6ecff' },
+  { id: 'mars', name: ['المريخ', 'Mars'], g: 3.72, color: '#f3bd7a' },
+  { id: 'jupiter', name: ['المشتري', 'Jupiter'], g: 24.79, color: '#9fe6eb' },
 ];
 const ACCENT = '#ec9f42';
 
@@ -23,11 +24,12 @@ const farthest = (g) => (VMAX * VMAX) / g;
 const newTarget = (g) => farthest(g) * (0.35 + Math.random() * 0.55);
 
 function LabSection() {
+  const { t } = useLang();
   const [angle, setAngle] = useState(45);
   const [speed, setSpeed] = useState(20);
   const [planet, setPlanet] = useState(planets[0]);
   const [target, setTarget] = useState(() => farthest(9.81) * 0.7);
-  const [message, setMessage] = useState('اضبط الزاوية والسرعة لتصيب الهدف.');
+  const [message, setMessage] = useState(t('اضبط الزاوية والسرعة لتصيب الهدف.', 'Set the angle and speed to hit the target.'));
   const [hits, setHits] = useState(0);
   const canvasRef = useRef(null);
   const scene = useRef({ shots: [], sparks: [], raf: 0 });
@@ -194,15 +196,17 @@ function LabSection() {
       onLand: () => {
         if (hit) {
           setHits((n) => n + 1);
-          setMessage(`أصبت الهدف عند ${result.range.toFixed(1)} م. الهدف تحرّك، جرّب من جديد.`);
+          setMessage(t(`أصبت الهدف عند ${result.range.toFixed(1)} م. الهدف تحرّك، جرّب من جديد.`, `Hit at ${result.range.toFixed(1)} m. The target moved, try again.`));
           setTarget(newTarget(planet.g));
         } else {
           const gap = Math.abs(result.range - target).toFixed(1);
-          setMessage(result.range < target ? `قصرت عن الهدف بمقدار ${gap} م.` : `تجاوزت الهدف بمقدار ${gap} م.`);
+          setMessage(result.range < target
+            ? t(`قصرت عن الهدف بمقدار ${gap} م.`, `Short of the target by ${gap} m.`)
+            : t(`تجاوزت الهدف بمقدار ${gap} م.`, `Past the target by ${gap} m.`));
         }
       },
     }];
-    setMessage('المقذوف في الهواء…');
+    setMessage(t('المقذوف في الهواء…', 'Projectile in the air…'));
     if (!state.raf) state.raf = requestAnimationFrame(draw.current);
   };
 
@@ -210,7 +214,7 @@ function LabSection() {
     scene.current.shots = [];
     setPlanet(next);
     setTarget(newTarget(next.g));
-    setMessage(`الجاذبية على ${next.name} ${next.g} م/ث². لاحظ كيف تغيّر المدى.`);
+    setMessage(t(`الجاذبية على ${next.name[0]} ${next.g} م/ث². لاحظ كيف تغيّر المدى.`, `Gravity on ${next.name[1]} is ${next.g} m/s². See how the range changes.`));
   };
 
   return (
@@ -218,37 +222,37 @@ function LabSection() {
       <div className="wrap">
         <div className="section-head">
           <div>
-            <h2 data-rise>جرّب بنفسك: أصب الهدف</h2>
-            <p>درس المقذوفات في لعبة. غيّر الزاوية والسرعة والكوكب، ثم أطلق.</p>
+            <h2 data-rise>{t('جرّب بنفسك: أصب الهدف', 'Try it yourself: hit the target')}</h2>
+            <p>{t('درس المقذوفات في لعبة. غيّر الزاوية والسرعة والكوكب، ثم أطلق.', 'A projectile lesson as a game. Change the angle, speed and planet, then fire.')}</p>
           </div>
-          <div className="filters" role="group" aria-label="اختر الكوكب">
+          <div className="filters" role="group" aria-label={t('اختر الكوكب', 'Choose a planet')}>
             {planets.map((item) => (
               <button key={item.id} type="button" aria-pressed={item === planet} onClick={() => travel(item)}>
-                {item.name}
+                {t(item.name)}
               </button>
             ))}
           </div>
         </div>
 
         <div className="lab-box">
-          <canvas ref={canvasRef} role="img" aria-label={`مسار مقذوف، والهدف على بعد ${target.toFixed(1)} متر`} />
+          <canvas ref={canvasRef} role="img" aria-label={t(`مسار مقذوف، والهدف على بعد ${target.toFixed(1)} متر`, `Projectile path, with the target ${target.toFixed(1)} metres away`)} />
           <div className="lab-panel">
             <label>
-              <span>الزاوية <b>{angle}°</b></span>
+              <span>{t('الزاوية', 'Angle')} <b>{angle}°</b></span>
               <input type="range" min="10" max="85" value={angle} onChange={(e) => setAngle(Number(e.target.value))} />
             </label>
             <label>
-              <span>السرعة <b>{speed} م/ث</b></span>
+              <span>{t('السرعة', 'Speed')} <b>{speed} {t('م/ث', 'm/s')}</b></span>
               <input type="range" min="8" max={VMAX} step="0.5" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
             </label>
-            <button type="button" className="btn btn-glow" onClick={fire}>أطلق</button>
+            <button type="button" className="btn btn-glow" onClick={fire}>{t('أطلق', 'Fire')}</button>
           </div>
           <dl className="lab-facts">
-            <div><dt>بُعد الهدف</dt><dd>{target.toFixed(1)} م</dd></div>
-            <div><dt>أقصى ارتفاع</dt><dd>{result.height.toFixed(1)} م</dd></div>
-            <div><dt>زمن الطيران</dt><dd>{result.time.toFixed(2)} ث</dd></div>
-            <div><dt>إصابات</dt><dd>{hits}</dd></div>
-            <div className="formula" dir="ltr" aria-label="المدى يساوي مربع السرعة في جيب ضعف الزاوية على الجاذبية">
+            <div><dt>{t('بُعد الهدف', 'Target distance')}</dt><dd>{target.toFixed(1)} {t('م', 'm')}</dd></div>
+            <div><dt>{t('أقصى ارتفاع', 'Peak height')}</dt><dd>{result.height.toFixed(1)} {t('م', 'm')}</dd></div>
+            <div><dt>{t('زمن الطيران', 'Flight time')}</dt><dd>{result.time.toFixed(2)} {t('ث', 's')}</dd></div>
+            <div><dt>{t('إصابات', 'Hits')}</dt><dd>{hits}</dd></div>
+            <div className="formula" dir="ltr" aria-label={t('المدى يساوي مربع السرعة في جيب ضعف الزاوية على الجاذبية', 'Range equals speed squared times sine of twice the angle, over g')}>
               <i>R</i> = <i>v</i>² sin 2<i>θ</i> / <i>g</i>
             </div>
           </dl>
