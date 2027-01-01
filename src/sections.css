@@ -154,7 +154,7 @@
 .swiper-slide-active .quote-stars { color: var(--glow); }
 
 /* ---------- التواصل ---------- */
-.contact { background: var(--teal); }
+.contact { background: var(--teal); overflow-x: clip; }
 .contact-intro { max-width: 40ch; margin-top: 12px; font-weight: 500; }
 .contact .btn-line:hover { border-color: var(--ink); }
 .contact-list { margin-block: 28px; padding: 8px; border-radius: 22px; background: var(--white); }
