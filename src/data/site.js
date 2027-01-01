@@ -5,7 +5,7 @@ export const navItems = [
   { id: 'videos', label: ['فيديوهات', 'Videos'] },
   { id: 'lab', label: ['التجربة', 'Try it'] },
   { id: 'certs', label: ['الشهادات', 'Certificates'] },
-  { id: 'skills', label: ['المهارات', 'Skills'] },
+  { id: 'skills', label: ['الأدوات', 'Tools'] },
   { id: 'testimonials', label: ['الآراء', 'Reviews'] },
   { id: 'contact', label: ['تواصل', 'Contact'] },
 ];

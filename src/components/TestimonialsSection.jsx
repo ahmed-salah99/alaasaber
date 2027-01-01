@@ -62,8 +62,8 @@ function TestimonialsSection() {
         slidesPerView="auto"
         slideToClickedSlide
         grabCursor
-        speed={600}
-        autoplay={still ? false : { delay: 2600, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        speed={450}
+        autoplay={still ? false : { delay: 1300, disableOnInteraction: false, pauseOnMouseEnter: true }}
         onSwiper={setSwiper}
       >
         {slides.map(({ name, role, text }, i) => (

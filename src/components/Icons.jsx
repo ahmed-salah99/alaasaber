@@ -25,6 +25,13 @@ export const BriefcaseIcon = () => <svg {...line}><rect x="3" y="7.5" width="18"
 export const SchoolIcon = () => <svg {...line}><path d="M3 20.500h18M5 20.500V10l7-5 7 5v10.500M10 20.500V16h4v4.500M12 5V2.500h3.500" /><circle cx="12" cy="11.500" r="1.300" /></svg>;
 export const GraduateIcon = () => <svg {...line}><path d="M12 5 2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c1.500 1.700 3.400 2.500 5.500 2.500s4-.8 5.500-2.500v-4.500M21.500 9.500V15" /></svg>;
 export const ChatIcon = () => <svg {...line}><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3h11A2.500 2.500 0 0 1 20 5.500v8a2.500 2.500 0 0 1-2.500 2.500H11l-5 4.500V16A2.300 2.300 0 0 1 4 13.500zM8.500 9.500h.01M12 9.500h.01M15.500 9.500h.01" /></svg>;
+export const SparkIcon = () => <svg {...line}><path d="M10 4.500 12 11l6.500 2-6.500 2-2 6.500L8 15l-6-2 6-2zM18.500 2.500v5M16 5h5" /></svg>;
+export const AtomIcon = () => <svg {...line}><circle cx="12" cy="12" r="1.300" /><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)" /><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)" /></svg>;
+export const BoardIcon = () => <svg {...line}><path d="M2.500 4h19M4.500 4v12h15V4M9 21l3-5 3 5M8 12.500l3-4 2 2.500 3-4" /></svg>;
+export const QuizIcon = () => <svg {...line}><circle cx="12" cy="12" r="9.500" /><path d="M9.300 9.300a2.800 2.800 0 1 1 4 2.500c-.9.500-1.300 1-1.300 2M12 17h.01" /></svg>;
+export const GraphIcon = () => <svg {...line}><path d="M4 3v17h17M7 16c3 0 3.500-9 6.500-9S16.500 13 20 13" /></svg>;
+export const CircuitIcon = () => <svg {...line}><path d="M8.500 12H2M22 12h-6.500M15.500 12a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM9.600 9.600l4.800 4.800M14.400 9.600l-4.800 4.800M2 12v7h7.500M22 12v7h-9.500M9.500 16.500v5M12.500 17.800v2.400" /></svg>;
+export const WheelIcon = () => <svg {...line}><circle cx="12" cy="13.500" r="8" /><path d="M12 13.500v-8M12 13.500l7 4M12 13.500l-7 4M10 1.500h4l-2 3z" /></svg>;
 export const PlaneIcon = () => <svg viewBox="-24 -24 48 48" width="1.9em" height="1.9em" fill="currentColor" aria-hidden="true"><path d="M22 0-20-17-11-2.200H8v4.400h-19L-20 17z" /></svg>;
 export const PlayIcon = () => (
   <svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
